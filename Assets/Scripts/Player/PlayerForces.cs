@@ -1,6 +1,9 @@
 using System;
 using UnityEngine;
 
+/// <summary>
+/// хранит силы и их методы
+/// </summary>
 public class PlayerForces : MonoBehaviour
 {
     public static PlayerForces Instance { get; private set; }
@@ -56,7 +59,7 @@ public class PlayerForces : MonoBehaviour
         _impulse = Vector2.Lerp(_impulse, Vector2.zero, _impulseDecayVelocity);
 
         // затухание импульса прыжка
-        if (!PlayerPhysics.Instance.IsFalling())
+        if (!PlayerPhysics.Instance.IsFalling)
         {
             _jumpImpulse = Vector2.Lerp(_jumpImpulse, Vector2.zero, _jumpDecayVelocity);
         }
